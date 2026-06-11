@@ -17,10 +17,10 @@ while True:
 
     results = collection.query(
         query_texts=[question],
-        n_results=5
+        n_results=1
     )
 
-    context = "\n".join(results["documents"][0])
+    context = results["documents"][0][0]
 
     prompt = f"""
 You are MK DigitalMare Website Assistant.
@@ -39,7 +39,7 @@ Question:
 """
 
     response = ollama.chat(
-        model="mistral",
+        model="mistral:latest",
         messages=[
             {
                 "role": "user",
